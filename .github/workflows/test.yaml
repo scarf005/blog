@@ -13,23 +13,35 @@ jobs:
         steps:
             - uses: actions/checkout@v4
 
-            - name: Setup Deno
-              uses: denoland/setup-deno@v2
-              with: { cache: true }
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with: { node-version: 24, cache: pnpm }
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
 
             - name: Lint files
-              run: deno lint
+              run: pnpm exec vp lint
             - name: Check formatting
-              run: deno fmt --check
+              run: pnpm exec vp fmt --check
 
     test:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
 
-            - name: Setup Deno
-              uses: denoland/setup-deno@v2
-              with: { cache: true }
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
 
-            - name: Run unit tests on Deno
-              run: deno test --permit-no-files
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with: { node-version: 24, cache: pnpm }
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Run unit tests
+              run: pnpm test

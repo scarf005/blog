@@ -23,12 +23,18 @@ jobs:
                   fetch-depth: 2147483647 # https://stackoverflow.com/a/6802238
                   lfs: true
 
-            - name: Setup Deno environment
-              uses: denoland/setup-deno@v2
-              with: { cache: true }
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with: { node-version: 24, cache: pnpm }
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
 
             - name: Build site
-              run: deno task build
+              run: pnpm build
 
             - name: Setup Pages
               uses: actions/configure-pages@v5
