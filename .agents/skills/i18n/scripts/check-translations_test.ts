@@ -43,11 +43,7 @@ test("no files - returns empty", () => {
 })
 
 test("multiple missing", () => {
-	const result = checkTranslations([
-		"a.md",
-		"b.md",
-		"b.en.md",
-	])
+	const result = checkTranslations(["a.md", "b.md", "b.en.md"])
 	assertEquals(result, [
 		{ name: "a", missing: ["en", "ja"] },
 		{ name: "b", missing: ["ja"] },

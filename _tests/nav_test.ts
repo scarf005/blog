@@ -3,7 +3,9 @@ import { assertEquals } from "@std/assert"
 import { getBreadcrumbs } from "../_components/nav.tsx"
 
 const breadcrumbPath = (href: string, lang: string) =>
-	getBreadcrumbs({ href, lang }).map(({ label }) => label).join("")
+	getBreadcrumbs({ href, lang })
+		.map(({ label }) => label)
+		.join("")
 
 test("Nav shows the full Korean post path", () => {
 	assertEquals(
@@ -36,12 +38,10 @@ test("Nav shows the language segment in a localized post path", () => {
 test("Nav keeps index filenames for root and category pages", () => {
 	assertEquals(breadcrumbPath("/", "ko"), "/home/scarf/index.html")
 	assertEquals(breadcrumbPath("/etc/", "ko"), "/home/scarf/etc/index.html")
-	assertEquals(
-		breadcrumbPath("/ja/etc/index.html", "ja"),
-		"/home/scarf/ja/etc/index.html",
-	)
-	assertEquals(
-		getBreadcrumbs({ href: "/ja/etc/index.html", lang: "ja" }).at(-1),
-		{ label: "/index.html", href: undefined, title: "/home/scarf/ja/etc/index.html" },
-	)
+	assertEquals(breadcrumbPath("/ja/etc/index.html", "ja"), "/home/scarf/ja/etc/index.html")
+	assertEquals(getBreadcrumbs({ href: "/ja/etc/index.html", lang: "ja" }).at(-1), {
+		label: "/index.html",
+		href: undefined,
+		title: "/home/scarf/ja/etc/index.html",
+	})
 })

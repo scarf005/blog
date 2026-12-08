@@ -21,8 +21,8 @@ export const autoId = (options: { languages: string[] }) => {
 
 			groups.forEach((files, key) => {
 				const defaultFile = files.find((file) => !languageSuffix.test(file.src.path))
-				const title = defaultFile?.data.title ??
-					files.find((file) => file.data.title)?.data.title
+				const title =
+					defaultFile?.data.title ?? files.find((file) => file.data.title)?.data.title
 				const slug = title ? toKebabCase(String(title)) : ""
 				const fallback = key.replace(/^\/posts\//, "").replace(/^\//, "")
 

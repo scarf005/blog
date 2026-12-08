@@ -27,9 +27,9 @@ type PageGenerator = Generator<Partial<Lume.Data>, void, undefined>
 export default function* ({ url, search, lang = "ko" }: Lume.Data): PageGenerator {
 	const strings = getStrings(lang)
 	// Break date ties by url. The `date=desc` sort of Lume 4 compares Date objects by reference.
-	const pages = search.pages(`!meta lang=${lang}`).sort((a, b) =>
-		b.date.getTime() - a.date.getTime() || a.url.localeCompare(b.url)
-	)
+	const pages = search
+		.pages(`!meta lang=${lang}`)
+		.sort((a, b) => b.date.getTime() - a.date.getTime() || a.url.localeCompare(b.url))
 	const groups = Object.groupBy(pages, (x) => dirname(x.url))
 
 	yield {

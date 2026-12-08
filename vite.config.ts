@@ -8,7 +8,13 @@ export default defineConfig({
 		tabWidth: 4,
 		printWidth: 100,
 		proseWrap: "never",
-		ignorePatterns: ["_site/**", "posts/**", "assets/**", "ingest_output.txt", "pnpm-lock.yaml"],
+		ignorePatterns: [
+			"_site/**",
+			"posts/**",
+			"assets/**",
+			"ingest_output.txt",
+			"pnpm-lock.yaml",
+		],
 	},
 	lint: { ignorePatterns: ["node_modules/**", "_site/**", "posts/**", "assets/**"] },
 })

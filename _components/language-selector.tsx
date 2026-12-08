@@ -27,15 +27,15 @@ export const LanguageSelector = ({ currentLang, alternates }: Props) => {
 			{languageLinks.map(({ lang, url, isCurrent }, idx) => (
 				<>
 					{idx > 0 && <span>/</span>}
-					{isCurrent
-						? <strong>{langNames[lang]}</strong>
-						: url
-						? (
-							<a href={url} data-no-icon data-lang={lang}>
-								{langNames[lang]}
-							</a>
-						)
-						: <span class="unavailable">{langNames[lang]}</span>}
+					{isCurrent ? (
+						<strong>{langNames[lang]}</strong>
+					) : url ? (
+						<a href={url} data-no-icon data-lang={lang}>
+							{langNames[lang]}
+						</a>
+					) : (
+						<span class="unavailable">{langNames[lang]}</span>
+					)}
 				</>
 			))}
 		</div>

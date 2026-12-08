@@ -24,17 +24,14 @@ const mdOption = {
 
 const site = lume({ prettyUrls: false, watcher: { ignore: [".metals", ".git"] } })
 
-site
-	.copy([".css"])
+site.copy([".css"])
 	.copy("assets")
 	.ignore("./README.md", "AGENTS.md", "vite.config.ts")
 	.data("layout", "post.tsx")
 
-site
-	.add([".webp", ".svg", ".ico", ".png", ".jpg", ".jpeg", ".webm", ".mp4"])
+site.add([".webp", ".svg", ".ico", ".png", ".jpg", ".jpeg", ".webm", ".mp4"])
 
-site
-	.use(jsx())
+site.use(jsx())
 	.use(remark(mdOption))
 	.use(mdx(mdOption))
 	.use(codeHighlight())
@@ -42,10 +39,12 @@ site
 	.use(redirects())
 	.use(relativeUrls())
 	.use(autoId({ languages: ["ko", "en", "ja"] }))
-	.use(multilanguage({
-		languages: ["ko", "en", "ja"],
-		defaultLanguage: "ko",
-	}))
+	.use(
+		multilanguage({
+			languages: ["ko", "en", "ja"],
+			defaultLanguage: "ko",
+		}),
+	)
 
 if (!isNakedCssDay(new Date())) {
 	site.use(copyButton())

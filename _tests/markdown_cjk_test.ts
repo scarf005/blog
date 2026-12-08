@@ -24,5 +24,4 @@ const toHTML = (): Promise<VFile> =>
 		)
 
 test("Hast does not normalize CJK", () =>
-	toHTML()
-		.then((file) => assertEquals(file.value, /*html*/ `<p><a href="#한글"></a></p>`)))
+	toHTML().then((file) => assertEquals(file.value, /*html*/ `<p><a href="#한글"></a></p>`)))

@@ -7,7 +7,6 @@
 		"serve": "lume build -s",
 		"test": "node --import tsx --test _tests/ .agents/skills/i18n/scripts/"
 	},
-	"packageManager": "pnpm@10.33.0",
 	"dependencies": {
 		"@lumeland/core": "^1.1.0",
 		"@lumeland/lume": "^4.0.3",
@@ -38,5 +37,6 @@
 		"tsx": "^4.23.15",
 		"typescript": "^7.0.2",
 		"vite-plus": "^1.9.0"
-	}
+	},
+	"packageManager": "pnpm@10.33.0"
 }
