@@ -1,27 +1,28 @@
-import { assertEquals } from "jsr:@std/assert@^1"
+import { test } from "node:test"
+import { assertEquals } from "@std/assert"
 import { checkTranslations } from "./check-translations.ts"
 
-Deno.test("all translated - returns empty", () => {
+test("all translated - returns empty", () => {
 	const result = checkTranslations(["post.md", "post.en.md", "post.ja.md"])
 	assertEquals(result, [])
 })
 
-Deno.test("missing en", () => {
+test("missing en", () => {
 	const result = checkTranslations(["post.md", "post.ja.md"])
 	assertEquals(result, [{ name: "post", missing: ["en"] }])
 })
 
-Deno.test("missing ja", () => {
+test("missing ja", () => {
 	const result = checkTranslations(["post.md", "post.en.md"])
 	assertEquals(result, [{ name: "post", missing: ["ja"] }])
 })
 
-Deno.test("missing both", () => {
+test("missing both", () => {
 	const result = checkTranslations(["post.md"])
 	assertEquals(result, [{ name: "post", missing: ["en", "ja"] }])
 })
 
-Deno.test("nested dirs - groups by key", () => {
+test("nested dirs - groups by key", () => {
 	const result = checkTranslations([
 		"dir/post.md",
 		"dir/post.en.md",
@@ -31,17 +32,17 @@ Deno.test("nested dirs - groups by key", () => {
 	assertEquals(result, [{ name: "other", missing: ["en", "ja"] }])
 })
 
-Deno.test("mdx extension", () => {
+test("mdx extension", () => {
 	const result = checkTranslations(["post.mdx", "post.en.mdx"])
 	assertEquals(result, [{ name: "post", missing: ["ja"] }])
 })
 
-Deno.test("no files - returns empty", () => {
+test("no files - returns empty", () => {
 	const result = checkTranslations([])
 	assertEquals(result, [])
 })
 
-Deno.test("multiple missing", () => {
+test("multiple missing", () => {
 	const result = checkTranslations([
 		"a.md",
 		"b.md",
@@ -53,7 +54,7 @@ Deno.test("multiple missing", () => {
 	])
 })
 
-Deno.test("ignores non-korean base", () => {
+test("ignores non-korean base", () => {
 	const result = checkTranslations(["post.en.md", "post.ja.md"])
 	assertEquals(result, [])
 })

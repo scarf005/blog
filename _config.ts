@@ -1,17 +1,17 @@
-import lume from "lume/mod.ts"
+import lume from "@lumeland/lume"
 
-import relativeUrls from "lume/plugins/relative_urls.ts"
-import resolveUrls from "lume/plugins/resolve_urls.ts"
-import codeHighlight from "lume/plugins/code_highlight.ts"
-import multilanguage from "lume/plugins/multilanguage.ts"
+import relativeUrls from "@lumeland/plugin-relative-urls"
+import resolveUrls from "@lumeland/plugin-resolve-urls"
+import codeHighlight from "@lumeland/plugin-code-highlight"
+import multilanguage from "@lumeland/plugin-multilanguage"
 
-import jsx from "lume/plugins/jsx.ts"
-import mdx from "lume/plugins/mdx.ts"
-import redirects from "lume/plugins/redirects.ts"
+import jsx from "@lumeland/plugin-jsx"
+import mdx from "@lumeland/plugin-mdx"
+import redirects from "@lumeland/plugin-redirects"
 
-import remark from "lume/plugins/remark.ts"
-import rehypeSlug from "https://esm.sh/rehype-slug@6.0.0"
-import rehypeAutolinkHeadings from "https://esm.sh/rehype-autolink-headings@7.1.0"
+import remark from "@lumeland/plugin-remark"
+import rehypeSlug from "rehype-slug"
+import rehypeAutolinkHeadings from "rehype-autolink-headings"
 import { link } from "./markdown_cjk.ts"
 import { copyButton } from "./copy_button.ts"
 import { isNakedCssDay } from "./_components/naked_css.tsx"
@@ -27,8 +27,8 @@ const site = lume({ prettyUrls: false, watcher: { ignore: [".metals", ".git"] } 
 site
 	.copy([".css"])
 	.copy("assets")
-	.ignore("./README.md", "AGENTS.md")
-	.data("layout", "_includes/post.tsx")
+	.ignore("./README.md", "AGENTS.md", "vite.config.ts")
+	.data("layout", "post.tsx")
 
 site
 	.add([".webp", ".svg", ".ico", ".png", ".jpg", ".jpeg", ".webm", ".mp4"])

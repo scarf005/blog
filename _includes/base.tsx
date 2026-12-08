@@ -1,4 +1,4 @@
-import { Footer, Nav } from "~/_components/mod.ts"
+import { Footer, Nav } from "../_components/mod.ts"
 import { isNakedCssDay, NakedCSS } from "../_components/naked_css.tsx"
 
 const getIndexBaseHref = (url?: string) => {

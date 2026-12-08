@@ -1,6 +1,6 @@
-import { toDate } from "~/_components/mod.ts"
+import { toDate } from "./_components/mod.ts"
 import { dirname } from "@std/path"
-import { getStrings } from "~/_data.ts"
+import { getStrings } from "./_data.ts"
 import { renderEmphasis } from "./render_emphasis.ts"
 
 export const tags = ["meta"]
@@ -26,7 +26,10 @@ type PageGenerator = Generator<Partial<Lume.Data>, void, undefined>
 
 export default function* ({ url, search, lang = "ko" }: Lume.Data): PageGenerator {
 	const strings = getStrings(lang)
-	const pages = search.pages(`!meta lang=${lang}`, "date=desc")
+	// Break date ties by url. The `date=desc` sort of Lume 4 compares Date objects by reference.
+	const pages = search.pages(`!meta lang=${lang}`).sort((a, b) =>
+		b.date.getTime() - a.date.getTime() || a.url.localeCompare(b.url)
+	)
 	const groups = Object.groupBy(pages, (x) => dirname(x.url))
 
 	yield {

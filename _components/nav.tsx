@@ -1,4 +1,4 @@
-import { getStrings } from "~/_data.ts"
+import { getStrings } from "../_data.ts"
 
 const toLocalizedPath = (path: string, lang: string) => lang === "ko" ? path : `/${lang}${path}`
 const normalizePath = (href?: string) => href?.endsWith("/") ? `${href}index.html` : href

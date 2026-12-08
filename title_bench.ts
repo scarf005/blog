@@ -1,5 +1,3 @@
-import { assertEquals } from "@std/assert"
-
 const decoder = new TextDecoder()
 export const fetchTitle = async (res: Response) => {
 	const reader = res.body?.getReader()
@@ -31,12 +29,3 @@ export const fetchTitle = async (res: Response) => {
 	reader.cancel() // Abort the fetch operation
 	return title.trim()
 }
-
-Deno.bench("hope it's not considered DDOS", async () => {
-	assertEquals(
-		await fetchTitle(
-			await fetch("https://github.com/cataclysmbnteam/Cataclysm-BN/issues/3989"),
-		),
-		"supress warning for lua · Issue #3989 · cataclysmbnteam/Cataclysm-BN · GitHub",
-	)
-})

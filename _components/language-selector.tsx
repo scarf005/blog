@@ -1,4 +1,4 @@
-import { Data } from "lume/core/file.ts"
+import type { Data } from "@lumeland/core/file.ts"
 
 type Props = {
 	currentLang: string

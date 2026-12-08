@@ -1,7 +1,8 @@
-#!/usr/bin/env -S deno run --allow-read
+#!/usr/bin/env node
 
-import { walk } from "jsr:@std/fs@^1/walk"
-import { dirname, relative } from "jsr:@std/path@^1"
+import { glob } from "node:fs/promises"
+import { dirname, relative } from "node:path"
+import { fileURLToPath } from "node:url"
 
 const RE = /^(?<base>.+?)(?:\.(?<lang>en|ja))?(?<ext>\.mdx?)$/
 
@@ -26,18 +27,17 @@ export const checkTranslations = (paths: string[]): Missing[] => {
 		.filter((x) => x.missing.length > 0)
 }
 
-if (import.meta.main) {
-	const entries = await Array.fromAsync(
-		walk(Deno.args[0] || "./posts", { includeDirs: false, exts: [".md", ".mdx"] }),
-	)
-	const paths = entries.map((e) => relative(Deno.cwd(), e.path))
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+	const dir = process.argv[2] || "./posts"
+	const entries = await Array.fromAsync(glob("**/*.{md,mdx}", { cwd: dir }))
+	const paths = entries.map((e) => relative(process.cwd(), `${dir}/${e}`))
 	const missing = checkTranslations(paths)
 
 	if (missing.length === 0) {
 		console.log("all translated")
-		Deno.exit(0)
+		process.exit(0)
 	}
 
 	console.table(missing)
-	Deno.exit(1)
+	process.exit(1)
 }

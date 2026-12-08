@@ -1,5 +1,5 @@
-import { getGitDate } from "lume/core/utils/date.ts"
-import { DateRange } from "~/_components/date.tsx"
+import { getGitDate } from "@lumeland/core/utils/date.ts"
+import { DateRange } from "../_components/date.tsx"
 import { renderEmphasis } from "../render_emphasis.ts"
 
 export const layout = "base.tsx"

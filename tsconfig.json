@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"lib": ["esnext", "dom", "dom.iterable"],
+		"types": ["node", "@lumeland/lume/types"],
+		"jsx": "react-jsx",
+		"jsxImportSource": "@lumeland/ssx",
+		"strict": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"allowImportingTsExtensions": true
+	}
+}
