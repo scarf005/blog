@@ -1,7 +1,6 @@
-// deno-lint-ignore-file jsx-curly-braces
 import { VNode } from "preact"
 import { LanguageSelector } from "./language-selector.tsx"
-import { Data } from "lume/core/file.ts"
+import type { Data } from "@lumeland/core/file.ts"
 
 type Props = {
 	children?: VNode

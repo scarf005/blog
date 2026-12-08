@@ -1,0 +1,42 @@
+{
+	"name": "blog",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "lume build",
+		"serve": "lume build -s",
+		"test": "node --import tsx --test _tests/ .agents/skills/i18n/scripts/"
+	},
+	"dependencies": {
+		"@lumeland/core": "^1.1.0",
+		"@lumeland/lume": "^4.0.3",
+		"@lumeland/plugin-code-highlight": "^1.0.0",
+		"@lumeland/plugin-jsx": "^1.0.0",
+		"@lumeland/plugin-mdx": "^1.0.0",
+		"@lumeland/plugin-multilanguage": "^1.0.0",
+		"@lumeland/plugin-redirects": "^1.0.0",
+		"@lumeland/plugin-relative-urls": "^1.0.0",
+		"@lumeland/plugin-remark": "^1.0.1",
+		"@lumeland/plugin-resolve-urls": "^1.0.0",
+		"@lumeland/ssx": "^0.1.16",
+		"@std/path": "jsr:^1.1.6",
+		"@std/text": "jsr:^1.1.0",
+		"mdast-util-to-hast": "^13.2.2",
+		"preact": "^10.29.8",
+		"rehype-autolink-headings": "^7.1.0",
+		"rehype-slug": "^6.0.0",
+		"unified": "^11.0.5",
+		"vfile": "^6.0.3"
+	},
+	"devDependencies": {
+		"@std/assert": "jsr:^1.0.19",
+		"@types/node": "^26.6.11",
+		"rehype-stringify": "^10.0.1",
+		"remark-parse": "^11.0.0",
+		"remark-rehype": "^11.1.2",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2",
+		"vite-plus": "^1.9.0"
+	},
+	"packageManager": "pnpm@10.33.0"
+}

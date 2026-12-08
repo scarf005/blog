@@ -7,7 +7,8 @@ Personal blog.
 ```sh
 $ git clone https://github.com/scarf005/blog
 $ cd blog
-$ deno task serve
+$ pnpm install
+$ pnpm serve
 ```
 
 ## License

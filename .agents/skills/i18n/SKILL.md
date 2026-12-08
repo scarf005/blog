@@ -32,7 +32,7 @@ Always preserve the tone and style of the original while applying these specific
 Check which Korean files are missing translations.
 
 ```bash
-deno run --allow-read scripts/check-translations.ts [directory]
+node scripts/check-translations.ts [directory]
 ```
 
 Outputs a table of files missing `en` and/or `ja` translations. Exits 0 if all translated, 1 otherwise.
@@ -40,5 +40,5 @@ Outputs a table of files missing `en` and/or `ja` translations. Exits 0 if all t
 **Run tests:**
 
 ```bash
-deno test scripts/check-translations_test.ts
+node --import tsx --test scripts/check-translations_test.ts
 ```

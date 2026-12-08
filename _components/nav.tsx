@@ -1,7 +1,7 @@
-import { getStrings } from "~/_data.ts"
+import { getStrings } from "../_data.ts"
 
-const toLocalizedPath = (path: string, lang: string) => lang === "ko" ? path : `/${lang}${path}`
-const normalizePath = (href?: string) => href?.endsWith("/") ? `${href}index.html` : href
+const toLocalizedPath = (path: string, lang: string) => (lang === "ko" ? path : `/${lang}${path}`)
+const normalizePath = (href?: string) => (href?.endsWith("/") ? `${href}index.html` : href)
 
 type Props = {
 	href?: string
@@ -42,9 +42,15 @@ export const getBreadcrumbs = ({ href, lang = "ko" }: Props): Breadcrumb[] => {
 export const Nav = (props: Props) => (
 	<nav>
 		{getBreadcrumbs(props).map(({ label, href, title }) =>
-			href
-				? <a key={title} title={title} href={href} data-no-icon>{label}</a>
-				: <span key={title} title={title}>{label}</span>
+			href ? (
+				<a key={title} title={title} href={href} data-no-icon>
+					{label}
+				</a>
+			) : (
+				<span key={title} title={title}>
+					{label}
+				</span>
+			),
 		)}
 	</nav>
 )

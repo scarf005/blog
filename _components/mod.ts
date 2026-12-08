@@ -1,6 +1,5 @@
 export * from "./Video.tsx"
 export * from "./date.tsx"
-export * from "./md.tsx"
 export * from "./nav.tsx"
 export * from "./OLogN.tsx"
 export * from "./footer.tsx"

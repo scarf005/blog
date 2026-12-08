@@ -10,5 +10,11 @@ export const DateRange = ({ date, modifiedDate }: DateOption) => {
 	const begin = <time dateTime={dateStr}>{dateStr}</time>
 	const end = <time dateTime={modifiedDateStr}>{modifiedDateStr}</time>
 
-	return dateStr === modifiedDateStr ? begin : <span>{begin} - {end}</span>
+	return dateStr === modifiedDateStr ? (
+		begin
+	) : (
+		<span>
+			{begin} - {end}
+		</span>
+	)
 }

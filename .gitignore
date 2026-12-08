@@ -5,3 +5,5 @@ media
 .bsp
 .metals
 .scala-build
+
+node_modules
